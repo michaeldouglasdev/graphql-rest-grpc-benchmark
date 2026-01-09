@@ -1,0 +1,73 @@
+type Query {
+  me: User!
+  featuredProducts: [FeaturedProductSection!]!
+  offerSections: [OfferSection!]!
+  services: [Service!]!
+  categories: [Category!]!
+}
+
+type User {
+  id: ID!
+  name: String!
+  cpf: String!
+  email: String!
+  dateOfBirth: String!
+  avatar: String!
+  address: Address!
+}
+
+type Address {
+  id: ID!
+  name: String!
+  country: String!
+  state: String!
+  city: String!
+  district: String!
+  street: String!
+  number: String!
+  complement: String
+}
+
+type Product {
+  id: ID!
+  name: String!
+  brand: String!
+  quantityInStock: Int!
+  price: Float!
+  gallery: [String!]!
+  description: String!
+  category: String!
+  available: Boolean!
+}
+
+type FeaturedProductSection {
+  id: ID!
+  title: String!
+  products: [Product!]!
+}
+
+type OfferSection {
+  id: ID!
+  title: String!
+  products: [Product!]!
+}
+
+type Service {
+  id: ID!
+  name: String!
+  description: String!
+  price: Float!
+  duration: Int!
+  category: String!
+  available: Boolean!
+  location: String!
+}
+
+type Category {
+  id: ID!
+  name: String!
+  description: String!
+  icon: String!
+  productCount: Int!
+  serviceCount: Int!
+}

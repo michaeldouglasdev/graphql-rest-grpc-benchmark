@@ -1,0 +1,22 @@
+version: 1
+subgraphs:
+  - name: customers
+    routing_url: http://localhost:8081/query
+    # introspection:
+    #  url: http://localhost:8081/query
+  - name: products
+    routing_url: http://localhost:8082/query
+    # introspection:
+    #   url: http://localhost:8082/query
+  - name: services
+    routing_url: http://localhost:8083/query
+    # introspection:
+    #   url: http://localhost:8083/query
+  - name: offers
+    routing_url: http://localhost:8084/query
+    # introspection:
+    #   url: http://localhost:8084/query
+  - name: categories
+    routing_url: http://localhost:8085/query
+    # introspection:
+    #   url: http://localhost:8085/query

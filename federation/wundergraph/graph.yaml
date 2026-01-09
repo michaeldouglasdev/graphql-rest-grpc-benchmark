@@ -1,0 +1,44 @@
+version: 1
+authentication:
+  jwt:
+    jwks:
+      - url: https://login.stg.drogaraia.com.br/2aae66c4-847d-478c-93a8-7f779bcd8397/discovery/v2.0/keys?p=B2C_1A_SIGNIN
+        refresh_interval: 1m
+        algorithms: ["RS256"]
+
+headers:
+  all:
+    request:
+      #      - op: "set"
+      #        name: "x-user-id"
+      #        expression: "request.auth.isAuthenticated ? request.auth.claims.sub : ''"
+      - op: "propagate"
+        named: "Authorization"
+#      - op: "set"
+#        name: "x-user-cpf"
+#        expression: "request.auth.isAuthenticated ? request.auth.claims.extension_CPF : ''"
+#      - op: "set"
+#        name: "x-user-customer-id"
+#        expression: "request.auth.isAuthenticated ? request.auth.claims.extension_idMsCustomer : ''"
+
+subgraphs:
+  - name: customers
+    routing_url: http://localhost:8081/query
+    # introspection:
+    #  url: http://localhost:8081/query
+  - name: products
+    routing_url: http://localhost:8082/query
+    # introspection:
+    #   url: http://localhost:8082/query
+  - name: services
+    routing_url: http://localhost:8083/query
+    # introspection:
+    #   url: http://localhost:8083/query
+  - name: offers
+    routing_url: http://localhost:8084/query
+    # introspection:
+    #   url: http://localhost:8084/query
+  - name: categories
+    routing_url: http://localhost:8085/query
+    # introspection:
+    #   url: http://localhost:8085/query

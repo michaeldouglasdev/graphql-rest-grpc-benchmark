@@ -1,0 +1,77 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Address {
+  city: String!
+  complement: String
+  country: String!
+  district: String!
+  id: ID!
+  name: String!
+  number: String!
+  state: String!
+  street: String!
+}
+
+type Category {
+  description: String!
+  icon: String!
+  id: ID!
+  name: String!
+  productCount: Int!
+  serviceCount: Int!
+}
+
+type FeaturedProductSection {
+  id: ID!
+  products: [Product!]!
+  title: String!
+}
+
+type OfferSection {
+  id: ID!
+  products: [Product!]!
+  title: String!
+}
+
+type Product {
+  available: Boolean!
+  brand: String!
+  category: String!
+  description: String!
+  gallery: [String!]!
+  id: ID!
+  name: String!
+  price: Float!
+  quantityInStock: Int!
+}
+
+type Query {
+  categories: [Category!]!
+  featuredProducts: [FeaturedProductSection!]!
+  me: User!
+  offerSections: [OfferSection!]!
+  services: [Service!]!
+}
+
+type Service {
+  available: Boolean!
+  category: String!
+  description: String!
+  duration: Int!
+  id: ID!
+  location: String!
+  name: String!
+  price: Float!
+}
+
+type User {
+  address: Address!
+  avatar: String!
+  cpf: String!
+  dateOfBirth: String!
+  email: String!
+  id: ID!
+  name: String!
+}

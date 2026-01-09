@@ -1,0 +1,160 @@
+type Query {
+  me: User!
+  featuredProducts: [FeaturedProductSection!]!
+  offerSections: [OfferSection!]!
+  services: [Service!]!
+  categories: [Category!]!
+  hello: String
+  bye: String
+  # CPU-intensive queries for benchmarking
+  fibonacci(n: Int!): FibonacciResult!
+  primeNumbers(limit: Int!): PrimeResult!
+  matrixMultiplication(size: Int!): MatrixResult!
+  cpuIntensive(iterations: Int!): CPUResult!
+  sortArray(size: Int!, algorithm: String!): SortResult!
+  stringProcessing(text: String!, operations: [String!]!): StringResult!
+  dataProcessing(records: Int!): DataResult!
+}
+
+type User {
+  id: ID!
+  name: String!
+  cpf: String!
+  email: String!
+  dateOfBirth: String!
+  avatar: String!
+  address: Address!
+}
+
+type Address {
+  id: ID!
+  name: String!
+  country: String!
+  state: String!
+  city: String!
+  district: String!
+  street: String!
+  number: String!
+  complement: String
+}
+
+type Product {
+  id: ID!
+  name: String!
+  brand: String!
+  quantityInStock: Int!
+  price: Float!
+  gallery: [String!]!
+  description: String!
+  category: String!
+  available: Boolean!
+}
+
+type FeaturedProductSection {
+  id: ID!
+  title: String!
+  products: [Product!]!
+}
+
+type OfferSection {
+  id: ID!
+  title: String!
+  products: [Product!]!
+}
+
+type Service {
+  id: ID!
+  name: String!
+  description: String!
+  price: Float!
+  duration: Int!
+  category: String!
+  available: Boolean!
+  location: String!
+}
+
+type Category {
+  id: ID!
+  name: String!
+  description: String!
+  icon: String!
+  productCount: Int!
+  serviceCount: Int!
+}
+
+# CPU Benchmark Result Types
+type FibonacciResult {
+  input: Int!
+  result: Int!
+  type: String!
+}
+
+type PrimeResult {
+  limit: Int!
+  count: Int!
+  primes: [Int!]!
+  type: String!
+}
+
+type MatrixResult {
+  size: Int!
+  matrixA: [[Float!]!]!
+  matrixB: [[Float!]!]!
+  result: [[Float!]!]!
+  type: String!
+}
+
+type CPUResult {
+  iterations: Int!
+  result: Int!
+  duration: Int!
+  type: String!
+}
+
+type SortResult {
+  size: Int!
+  algorithm: String!
+  original: [Int!]!
+  sorted: [Int!]!
+  duration: Int!
+  type: String!
+}
+
+type StringResult {
+  originalLength: Int!
+  resultLength: Int!
+  operationsPerformed: [String!]!
+  result: String!
+  type: String!
+}
+
+type DataResult {
+  records: Int!
+  processed: [ProcessedRecord!]!
+  grouped: [GroupedData!]!
+  stats: DataStats!
+  duration: Int!
+  type: String!
+}
+
+type ProcessedRecord {
+  id: Int!
+  value: Float!
+  category: Int!
+  timestamp: Float!
+  processedValue: Float!
+  categoryName: String!
+  isRecent: Boolean!
+}
+
+type GroupedData {
+  category: String!
+  count: Int!
+}
+
+type DataStats {
+  total: Int!
+  recent: Int!
+  categories: Int!
+  averageValue: Float!
+}

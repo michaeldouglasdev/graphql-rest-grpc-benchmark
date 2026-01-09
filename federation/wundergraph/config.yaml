@@ -1,0 +1,15 @@
+headers:
+  all:
+    request:
+      - op: "propagate"
+        named: "Authorization"
+
+dev_mode: true
+execution_config:
+  file:
+    # Path to the previous generated file
+    path: "router.json"
+    watch: false
+#graph:
+# Result of `wgc router token create`. Can be omitted for local testing.
+# token: ""

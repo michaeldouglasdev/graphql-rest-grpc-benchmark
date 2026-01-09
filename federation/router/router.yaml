@@ -1,0 +1,6 @@
+headers:
+  all:
+    request:
+      - propagate:
+          #named: "Authorization"
+          matching: .*

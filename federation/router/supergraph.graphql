@@ -1,0 +1,139 @@
+schema
+  @link(url: "https://specs.apollo.dev/link/v1.0")
+  @link(url: "https://specs.apollo.dev/join/v0.3", for: EXECUTION)
+{
+  query: Query
+}
+
+directive @join__enumValue(graph: join__Graph!) repeatable on ENUM_VALUE
+
+directive @join__field(graph: join__Graph, requires: join__FieldSet, provides: join__FieldSet, type: String, external: Boolean, override: String, usedOverridden: Boolean) repeatable on FIELD_DEFINITION | INPUT_FIELD_DEFINITION
+
+directive @join__graph(name: String!, url: String!) on ENUM_VALUE
+
+directive @join__implements(graph: join__Graph!, interface: String!) repeatable on OBJECT | INTERFACE
+
+directive @join__type(graph: join__Graph!, key: join__FieldSet, extension: Boolean! = false, resolvable: Boolean! = true, isInterfaceObject: Boolean! = false) repeatable on OBJECT | INTERFACE | UNION | ENUM | INPUT_OBJECT | SCALAR
+
+directive @join__unionMember(graph: join__Graph!, member: String!) repeatable on UNION
+
+directive @link(url: String, as: String, for: link__Purpose, import: [link__Import]) repeatable on SCHEMA
+
+type Address
+  @join__type(graph: CUSTOMERS, key: "id")
+{
+  id: ID!
+  name: String!
+  country: String!
+  state: String!
+  city: String!
+  district: String!
+  street: String!
+  number: String!
+  complement: String
+}
+
+type Category
+  @join__type(graph: CATEGORIES, key: "id")
+{
+  id: ID!
+  name: String!
+  description: String!
+  icon: String!
+  productCount: Int!
+  serviceCount: Int!
+}
+
+type FeaturedProductSection
+  @join__type(graph: PRODUCTS, key: "id")
+{
+  id: ID!
+  title: String!
+  products: [Product!]!
+}
+
+scalar join__FieldSet
+
+enum join__Graph {
+  CATEGORIES @join__graph(name: "categories", url: "http://localhost:8085/query")
+  CUSTOMERS @join__graph(name: "customers", url: "http://localhost:8081/query")
+  OFFERS @join__graph(name: "offers", url: "http://localhost:8084/query")
+  PRODUCTS @join__graph(name: "products", url: "http://localhost:8082/query")
+  SERVICES @join__graph(name: "services", url: "http://localhost:8083/query")
+}
+
+scalar link__Import
+
+enum link__Purpose {
+  """
+  `SECURITY` features provide metadata necessary to securely resolve fields.
+  """
+  SECURITY
+
+  """
+  `EXECUTION` features provide metadata necessary for operation execution.
+  """
+  EXECUTION
+}
+
+type OfferSection
+  @join__type(graph: OFFERS, key: "id")
+{
+  id: ID!
+  title: String!
+  products: [Product!]!
+}
+
+type Product
+  @join__type(graph: OFFERS, key: "id", resolvable: false)
+  @join__type(graph: PRODUCTS, key: "id")
+{
+  id: ID!
+  name: String! @join__field(graph: PRODUCTS)
+  brand: String! @join__field(graph: PRODUCTS)
+  quantityInStock: Int! @join__field(graph: PRODUCTS)
+  price: Float! @join__field(graph: PRODUCTS)
+  gallery: [String!]! @join__field(graph: PRODUCTS)
+  description: String! @join__field(graph: PRODUCTS)
+  category: String! @join__field(graph: PRODUCTS)
+  available: Boolean! @join__field(graph: PRODUCTS)
+}
+
+type Query
+  @join__type(graph: CATEGORIES)
+  @join__type(graph: CUSTOMERS)
+  @join__type(graph: OFFERS)
+  @join__type(graph: PRODUCTS)
+  @join__type(graph: SERVICES)
+{
+  categories: [Category!]! @join__field(graph: CATEGORIES)
+  me: User! @join__field(graph: CUSTOMERS)
+  offerSections: [OfferSection!]! @join__field(graph: OFFERS)
+  featuredProducts: [FeaturedProductSection!]! @join__field(graph: PRODUCTS)
+  services: [Service!]! @join__field(graph: SERVICES)
+}
+
+type Service
+  @join__type(graph: SERVICES, key: "id")
+{
+  id: ID!
+  name: String!
+  description: String!
+  price: Float!
+  duration: Int!
+  category: String!
+  available: Boolean!
+  location: String!
+}
+
+type User
+  @join__type(graph: CUSTOMERS, key: "id")
+{
+  id: ID!
+  name: String!
+  cpf: String!
+  email: String!
+  dateOfBirth: String!
+  avatar: String!
+  address: Address!
+}

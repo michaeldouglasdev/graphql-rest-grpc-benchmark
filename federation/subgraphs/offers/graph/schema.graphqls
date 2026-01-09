@@ -1,0 +1,19 @@
+extend schema
+  @link(
+    url: "https://specs.apollo.dev/federation/v2.0"
+    import: ["@key", "@shareable"]
+  )
+
+type Query {
+  offerSections: [OfferSection!]!
+}
+
+type Product @key(fields: "id", resolvable: false) {
+  id: ID!
+}
+
+type OfferSection @key(fields: "id") {
+  id: ID!
+  title: String!
+  products: [Product!]!
+}
